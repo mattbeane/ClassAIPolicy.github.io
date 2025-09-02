@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Policy Analysis: Thematic Study of Higher Education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #64748b;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-tab:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        
+        .nav-tab.active {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+        
+        .nav-tab.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #1e40af;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid #93c5fd;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            color: #64748b;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+        
+        .download-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .download-btn.primary {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            color: white;
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.3);
+        }
+        
+        .download-btn.primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(37, 99, 235, 0.4);
+        }
+        
+        .download-btn.secondary {
+            background: linear-gradient(135deg, #64748b, #475569);
+            color: white;
+            box-shadow: 0 8px 25px rgba(100, 116, 139, 0.3);
+        }
+        
+        .download-btn.secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(100, 116, 139, 0.4);
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #2563eb;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .stat-desc {
+            color: #64748b;
+            line-height: 1.5;
+        }
+        
+        /* Content Sections */
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 50px;
+            margin-bottom: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            text-align: center;
+            background: linear-gradient(135deg, #1e293b, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #374151;
+        }
+        
+        /* Visualizations Grid */
+        .viz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+        
+        .viz-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .viz-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+        
+        .viz-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: contain;
+            background: #f8fafc;
+            transition: transform 0.3s ease;
+        }
+        
+        .viz-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .viz-card-content {
+            padding: 25px;
+        }
+        
+        .viz-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .viz-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        /* Key Findings Lists */
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .finding-item {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 4px solid #2563eb;
+            transition: all 0.3s ease;
+        }
+        
+        .finding-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .finding-item h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 10px;
+        }
+        
+        .finding-item p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        /* Recommendations */
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .recommendation-card {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #93c5fd;
+            transition: all 0.3s ease;
+        }
+        
+        .recommendation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.2);
+        }
+        
+        .recommendation-card h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1e40af;
+            margin-bottom: 15px;
+        }
+        
+        .recommendation-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .recommendation-card li {
+            color: #1e40af;
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .recommendation-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #059669;
+            font-weight: bold;
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 60px 50px 40px;
+            border-radius: 20px;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #60a5fa;
+        }
+        
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .footer-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
+        
+        .footer-link:hover {
+            background: rgba(37, 99, 235, 0.1);
+            border-color: #2563eb;
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .viz-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .viz-card img {
+                height: 250px;
+            }
+            
+            .content-section {
+                padding: 30px 20px;
+            }
+            
+            .header-content {
+                justify-content: center;
+                text-align: center;
+            }
+        }
+        
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #2563eb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">🤖</div>
+                    <div>
+                        <div>AI Policy Analysis</div>
+                        <div style="font-size: 0.8rem; font-weight: normal; color: #64748b;">Higher Education Thematic Study</div>
+                    </div>
+                </div>
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" onclick="showSection('overview')">Overview</button>
+                    <button class="nav-tab" onclick="showSection('findings')">Key Findings</button>
+                    <button class="nav-tab" onclick="showSection('visualizations')">Visualizations</button>
+                    <button class="nav-tab" onclick="showSection('recommendations')">Recommendations</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="badge">Comprehensive Analysis • 188 Policies • 168 Institutions</div>
+                <h1>Thematic Analysis of AI Policies in <span style="color: #2563eb;">Higher Education</span></h1>
+                <p>A comprehensive study examining how 168 educational institutions across 70 disciplines are approaching artificial intelligence integration in academic settings.</p>
+                <div class="download-buttons">
+                    <a href="AI_Policy_Thematic_Analysis_Report.pdf" class="download-btn primary" target="_blank">
+                        📄 View Full Report
+                    </a>
+                    <a href="ai_policies_comprehensive.csv" class="download-btn secondary" download>
+                        📊 Download Data
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Statistics -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-number">31.4%</div>
+                <div class="stat-label">Neutral</div>
+                <div class="stat-desc">Most policies take a balanced approach, followed by restrictive (26.1%) and permissive (22.9%)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🤖</div>
+                <div class="stat-number">75.5%</div>
+                <div class="stat-label">AI Tool Mentions</div>
+                <div class="stat-desc">Three-quarters of policies explicitly mention general AI tools</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✍️</div>
+                <div class="stat-number">22.3%</div>
+                <div class="stat-label">Writing & Communication</div>
+                <div class="stat-desc">Leading discipline in AI policy development</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏛️</div>
+                <div class="stat-number">62.8%</div>
+                <div class="stat-label">Universities</div>
+                <div class="stat-desc">Universities lead in AI policy development across higher education</div>
+            </div>
+        </div>
+
+        <!-- Overview Section -->
+        <section id="overview" class="content-section active">
+            <h2 class="section-title">Study Overview</h2>
+            <div class="section-content">
+                <p>This comprehensive thematic analysis examines artificial intelligence policies from 188 course syllabi collected from diverse academic institutions and disciplines. The study reveals significant patterns in how educational institutions are approaching the integration of generative AI tools in academic settings.</p>
+                
+                <div class="stats-grid" style="margin: 40px 0;">
+                    <div class="stat-card">
+                        <div class="stat-number">188</div>
+                        <div class="stat-label">AI Policies Analyzed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">168</div>
+                        <div class="stat-label">Institutions Represented</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">70</div>
+                        <div class="stat-label">Academic Disciplines</div>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color: #1e293b;">Research Methodology</h3>
+                <p>The analysis employed a mixed-methods approach combining quantitative content analysis with qualitative thematic coding. The methodology proceeded through six distinct phases:</p>
+                
+                <div class="findings-grid">
+                    <div class="finding-item">
+                        <h4>1. Data exploration and preparation</h4>
+                        <p>Initial data cleaning and structural analysis</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>2. Initial thematic coding</h4>
+                        <p>Identification of primary themes and patterns</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>3. Deep thematic analysis</h4>
+                        <p>Comprehensive categorization and coding</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>4. Cross-disciplinary comparison</h4>
+                        <p>Analysis of variations across fields</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>5. Statistical analysis</h4>
+                        <p>Quantitative validation of findings</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>6. Report generation</h4>
+                        <p>Synthesis and documentation of results</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Findings Section -->
+        <section id="findings" class="content-section">
+            <h2 class="section-title">Key Findings</h2>
+            <div class="section-content">
+                <p>The analysis revealed four primary policy approaches and several key themes that characterize how institutions are addressing AI integration in academic settings.</p>
+                
+                <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color: #1e293b;">Policy Approaches</h3>
+                <div class="findings-grid">
+                    <div class="finding-item">
+                        <h4>Neutral (31.4%)</h4>
+                        <p>Policies that acknowledge AI tools without taking strong positions for or against their use</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>Restrictive (26.1%)</h4>
+                        <p>Policies that limit or prohibit AI tool usage with specific restrictions and penalties</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>Permissive (22.9%)</h4>
+                        <p>Policies that encourage or allow AI tool usage with guidelines for appropriate use</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>Conditional (19.7%)</h4>
+                        <p>Policies that allow AI usage under specific conditions or with instructor approval</p>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color: #1e293b;">Most Prevalent Themes</h3>
+                <div class="findings-grid">
+                    <div class="finding-item">
+                        <h4>General AI Tool Mentions (75.5%)</h4>
+                        <p>Broad references to artificial intelligence tools and technologies</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>Specific Tool References (68.6%)</h4>
+                        <p>Direct mentions of tools like ChatGPT, GPT-4, and other named AI systems</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>Academic Integrity Concerns (44.7%)</h4>
+                        <p>Discussions of plagiarism, cheating, and maintaining academic honesty</p>
+                    </div>
+                    <div class="finding-item">
+                        <h4>Learning Objectives (31.9%)</h4>
+                        <p>Connections between AI use and educational goals and outcomes</p>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color: #1e293b;">Disciplinary Insights</h3>
+                <p>Writing & Communication fields lead in AI policy development (22.3% of all policies), followed by Computer Science (8.5%) and Business (7.4%). The dominant tone across all policies is permissive (67.6%), suggesting institutions are generally taking a collaborative rather than prohibitive approach to AI integration.</p>
+            </div>
+        </section>
+
+        <!-- Visualizations Section -->
+        <section id="visualizations" class="content-section">
+            <h2 class="section-title">Data Visualizations</h2>
+            <div class="section-content">
+                <p>These visualizations provide comprehensive insights into the patterns and trends identified in the thematic analysis of AI policies across higher education institutions.</p>
+                
+                <div class="viz-grid">
+                    <div class="viz-card">
+                        <img src="images/policy_approaches.png" alt="Policy Approaches Distribution">
+                        <div class="viz-card-content">
+                            <h3>Policy Approaches Distribution</h3>
+                            <p>How institutions categorize their AI policies - neutral policies dominate at 31.4%, followed by restrictive (26.1%) and permissive (22.9%) approaches.</p>
+                        </div>
+                    </div>
+                    <div class="viz-card">
+                        <img src="images/theme_distribution.png" alt="Theme Distribution">
+                        <div class="viz-card-content">
+                            <h3>Key Themes Prevalence</h3>
+                            <p>Most common themes across all policies - general AI tools mentioned in 75.5% of policies, with specific tool references in 68.6%.</p>
+                        </div>
+                    </div>
+                    <div class="viz-card">
+                        <img src="images/approaches_by_discipline.png" alt="Approaches by Discipline">
+                        <div class="viz-card-content">
+                            <h3>Approaches by Academic Discipline</h3>
+                            <p>How different academic fields approach AI policies - Writing & Communication leads with the most comprehensive policy development.</p>
+                        </div>
+                    </div>
+                    <div class="viz-card">
+                        <img src="images/policy_tones.png" alt="Policy Tones">
+                        <div class="viz-card-content">
+                            <h3>Policy Tone Analysis</h3>
+                            <p>Dominant tone across policies - 67.6% use permissive tone indicating collaborative rather than prohibitive approaches to AI integration.</p>
+                        </div>
+                    </div>
+                    <div class="viz-card">
+                        <img src="images/institution_types.png" alt="Institution Types">
+                        <div class="viz-card-content">
+                            <h3>Institution Types Distribution</h3>
+                            <p>Distribution across institution types - Universities dominate at 62.8%, followed by colleges and community colleges.</p>
+                        </div>
+                    </div>
+                    <div class="viz-card">
+                        <img src="images/top_disciplines.png" alt="Top Disciplines">
+                        <div class="viz-card-content">
+                            <h3>Leading Academic Disciplines</h3>
+                            <p>Academic fields with most AI policies - Writing leads with 37 policies, followed by Computer Science and Business disciplines.</p>
+                        </div>
+                    </div>
+                    <div class="viz-card">
+                        <img src="images/theme_correlations.png" alt="Theme Correlations">
+                        <div class="viz-card-content">
+                            <h3>Theme Correlation Matrix</h3>
+                            <p>Relationships between different policy themes showing how various concerns and approaches cluster together across institutions.</p>
+                        </div>
+                    </div>
+                    <div class="viz-card">
+                        <img src="images/policy_lengths.png" alt="Policy Lengths">
+                        <div class="viz-card-content">
+                            <h3>Policy Length Distribution</h3>
+                            <p>Analysis of policy comprehensiveness showing the range and distribution of policy lengths across different institutions and disciplines.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section id="recommendations" class="content-section">
+            <h2 class="section-title">Recommendations</h2>
+            <div class="section-content">
+                <p>Based on the comprehensive analysis of 188 AI policies, we provide actionable recommendations for institutions, educators, and policymakers to develop effective AI integration strategies.</p>
+                
+                <div class="recommendations-grid">
+                    <div class="recommendation-card">
+                        <h4>For Educational Institutions</h4>
+                        <ul>
+                            <li>Develop comprehensive AI literacy programs for faculty and students</li>
+                            <li>Create clear, consistent policies that balance innovation with academic integrity</li>
+                            <li>Establish AI ethics committees to guide policy development</li>
+                            <li>Provide regular training on emerging AI tools and their educational applications</li>
+                            <li>Foster cross-disciplinary collaboration in AI policy development</li>
+                        </ul>
+                    </div>
+                    <div class="recommendation-card">
+                        <h4>For Educators</h4>
+                        <ul>
+                            <li>Engage with AI tools to understand their capabilities and limitations</li>
+                            <li>Design assignments that leverage AI as a learning tool rather than avoiding it</li>
+                            <li>Develop clear communication about AI use expectations in courses</li>
+                            <li>Create assessment methods that account for AI assistance</li>
+                            <li>Participate in professional development on AI in education</li>
+                        </ul>
+                    </div>
+                    <div class="recommendation-card">
+                        <h4>For Policymakers</h4>
+                        <ul>
+                            <li>Support research on AI's impact on learning outcomes</li>
+                            <li>Develop frameworks for ethical AI use in educational settings</li>
+                            <li>Invest in infrastructure to support AI integration</li>
+                            <li>Create guidelines for data privacy and security in AI applications</li>
+                            <li>Foster collaboration between institutions to share best practices</li>
+                        </ul>
+                    </div>
+                    <div class="recommendation-card">
+                        <h4>For Students</h4>
+                        <ul>
+                            <li>Develop critical thinking skills to evaluate AI-generated content</li>
+                            <li>Learn to use AI tools ethically and transparently</li>
+                            <li>Understand the importance of citing AI assistance in academic work</li>
+                            <li>Engage in discussions about AI's role in their field of study</li>
+                            <li>Stay informed about evolving AI capabilities and limitations</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h3 style="font-size: 1.8rem; margin: 40px 0 20px; color: #1e293b;">Future Research Directions</h3>
+                <p>This analysis opens several avenues for future research, including longitudinal studies of policy evolution, impact assessment of different policy approaches on learning outcomes, and cross-cultural comparisons of AI integration in education. Continued monitoring of this rapidly evolving landscape will be essential for evidence-based policy development.</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>AI Policy Analysis</h4>
+                    <p style="color: #cbd5e1; line-height: 1.6;">Comprehensive thematic analysis of AI policies across 168 institutions and 70 academic disciplines.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Study Details</h4>
+                    <ul style="list-style: none; color: #cbd5e1; line-height: 1.8;">
+                        <li>• 188 AI policies analyzed</li>
+                        <li>• 168 institutions represented</li>
+                        <li>• 70 academic disciplines</li>
+                        <li>• January 2023 - August 2025</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <div class="footer-links">
+                        <a href="AI_Policy_Thematic_Analysis_Report.pdf" class="footer-link" target="_blank">
+                            📄 Full Report (PDF)
+                        </a>
+                        <a href="ai_policies_comprehensive.csv" class="footer-link" download>
+                            📊 Dataset (CSV)
+                        </a>
+                        <a href="https://github.com/LanceEaton/syllabi-policies-for-generative-ai" class="footer-link" target="_blank">
+                            🔗 Source Repository
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Manus AI. Analysis of publicly available educational policies.</p>
+                <p style="margin-top: 10px;">Data source: Syllabi Policies for Generative AI Repository by Lance Eaton</p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.content-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+            
+            // Smooth scroll to top of content
+            document.getElementById(sectionId).scrollIntoView({ 
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        // Add loading states to download buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const downloadButtons = document.querySelectorAll('.download-btn, .footer-link');
+            
+            downloadButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    if (this.href && (this.href.includes('.pdf') || this.href.includes('.csv'))) {
+                        const originalText = this.innerHTML;
+                        this.innerHTML = originalText.replace(/📄|📊/, '<span class="loading"></span>');
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                        }, 2000);
+                    }
+                });
+            });
+        });
+        
+        // Add smooth scrolling for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Intersection Observer for animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all cards for animation
+            const cards = document.querySelectorAll('.stat-card, .viz-card, .finding-item, .recommendation-card');
+            cards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
